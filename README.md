@@ -1,4 +1,4 @@
-# 🔍 LOG Detector & Foreign Threat Analysis
+# LOG Detector & Foreign Threat Analysis
 
 <div align="center">
 
@@ -14,14 +14,14 @@
 
 `check-log` ingests raw server logs (Plain, GZIP, or BZ2) and uses **Shannon Entropy calculations**, **Kill-Chain correlation**, and **Distributed Attack Detection** to instantly calculate the probability of system compromise. It generates rich HTML dashboards, CSV behavioral matrices, and structured JSON forensic reports — all from a single command.
 
-<!-- 🖼️ IMAGE: Hero terminal demo — an animated GIF of a full scan running, showing the progress bar, ASCII banner, and rich terminal output -->
+<!--  IMAGE: Hero terminal demo — an animated GIF of a full scan running, showing the progress bar, ASCII banner, and rich terminal output -->
 <!-- Example: ![Log Detector Demo](docs/images/hero-demo.gif) -->
 
 </div>
 
 ---
 
-## 📋 Table of Contents
+##  Table of Contents
 
 - [Features](#-features)
 - [Requirements](#-requirements)
@@ -37,27 +37,27 @@
 
 ---
 
-## ✨ Features
+##  Features
 
 | Feature                             | Description                                                                                                                                                                                                                          |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 🧠 **Dynamic Entropy Baselines**    | Calibrates a per-file Shannon entropy baseline (μ, σ) from the first 500 lines. Anything above `μ + 2σ` (min threshold: 4.5 bits) is flagged as a packed/obfuscated payload.                                                         |
-| 🔗 **Kill-Chain Tracking**          | Each IP is scored against 5 ordered attack stages. Any IP matching ≥ 3 stages earns a `KILL_CHAIN_DETECTED` tag and is escalated in all reports.                                                                                     |
-| 🌐 **Distributed Attack Detection** | Buckets failed logins into 300-second windows. If ≥ 15 failures occur across ≥ 3 distinct IPs in one window, all participants are flagged as `DISTRIBUTED_ATTACK`.                                                                   |
-| ⏱️ **Timeline Integrity Checking**  | Flags `GAP` events above the threshold (default: 300s) and `REVERSED` timestamps (negative delta > 10s) — both symptoms of log-wipe or anti-forensic tampering.                                                                      |
-| 🚀 **Parallel Processing**          | Splits plain-text log files into memory-mapped byte-aligned chunks and assigns each to a dedicated subprocess. Uses `fork` on Unix and `spawn` on Windows with CPU throttling via `psutil`.                                          |
-| 🛡️ **IOC Feed Integration**         | Cross-references every detected IP against a user-supplied newline-delimited known-bad IP list. Matched IPs are tagged `KNOWN_MALICIOUS_IOC` and weighted heavier in the final risk score.                                           |
-| 📊 **7 Risk Zones**                 | Computes independent threat probabilities for Integrity, Access, Persistence, Privacy, Continuity, Exfiltration, and Lateral Movement using asymptotic exponential smoothing, then compounds them into a single 0–99 headline score. |
-| 🗂️ **Multi-Format Ingestion**       | Opens `.log`, `.log.gz` (gzip), and `.log.bz2` (bz2) files natively — no manual decompression needed. Compressed files are routed to a single dedicated worker.                                                                      |
-| 🌐 **Full Web Dashboard**           | Ships with an optional local React + Flask web dashboard for interactive visual analysis, launched via the `-a` flag.                                                                                                                |
-| 🎨 **Rich Terminal UI**             | Full-color report with ASCII banner, metric panels, risk bar, threat-actor tables, and a forensic narrative summary — all built with the `rich` library.                                                                             |
+|  **Dynamic Entropy Baselines**    | Calibrates a per-file Shannon entropy baseline (μ, σ) from the first 500 lines. Anything above `μ + 2σ` (min threshold: 4.5 bits) is flagged as a packed/obfuscated payload.                                                         |
+|  **Kill-Chain Tracking**          | Each IP is scored against 5 ordered attack stages. Any IP matching ≥ 3 stages earns a `KILL_CHAIN_DETECTED` tag and is escalated in all reports.                                                                                     |
+|  **Distributed Attack Detection** | Buckets failed logins into 300-second windows. If ≥ 15 failures occur across ≥ 3 distinct IPs in one window, all participants are flagged as `DISTRIBUTED_ATTACK`.                                                                   |
+|  **Timeline Integrity Checking**  | Flags `GAP` events above the threshold (default: 300s) and `REVERSED` timestamps (negative delta > 10s) — both symptoms of log-wipe or anti-forensic tampering.                                                                      |
+|  **Parallel Processing**          | Splits plain-text log files into memory-mapped byte-aligned chunks and assigns each to a dedicated subprocess. Uses `fork` on Unix and `spawn` on Windows with CPU throttling via `psutil`.                                          |
+|  **IOC Feed Integration**         | Cross-references every detected IP against a user-supplied newline-delimited known-bad IP list. Matched IPs are tagged `KNOWN_MALICIOUS_IOC` and weighted heavier in the final risk score.                                           |
+|  **7 Risk Zones**                 | Computes independent threat probabilities for Integrity, Access, Persistence, Privacy, Continuity, Exfiltration, and Lateral Movement using asymptotic exponential smoothing, then compounds them into a single 0–99 headline score. |
+|  **Multi-Format Ingestion**       | Opens `.log`, `.log.gz` (gzip), and `.log.bz2` (bz2) files natively — no manual decompression needed. Compressed files are routed to a single dedicated worker.                                                                      |
+|  **Full Web Dashboard**           | Ships with an optional local React + Flask web dashboard for interactive visual analysis, launched via the `-a` flag.                                                                                                                |
+| **Rich Terminal UI**             | Full-color report with ASCII banner, metric panels, risk bar, threat-actor tables, and a forensic narrative summary — all built with the `rich` library.                                                                             |
 
-<!-- 🖼️ IMAGE: Feature grid — a 2x2 annotated collage showing the terminal output, HTML report, risk zone breakdown, and kill-chain table -->
+<!--  IMAGE: Feature grid — a 2x2 annotated collage showing the terminal output, HTML report, risk zone breakdown, and kill-chain table -->
 <!-- Example: ![Feature Overview](docs/images/feature-overview.png) -->
 
 ---
 
-## 🖥️ Requirements
+##  Requirements
 
 ### System Requirements
 
@@ -70,7 +70,7 @@
 
 ### Python Requirements
 
-- **Python**: `3.8`, `3.9`, `3.10`, `3.11`, `3.12` ✅
+- **Python**: `3.8`, `3.9`, `3.10`, `3.11`, `3.12` 
 - Python 2.x and Python 3.7 and below are **not supported**.
 - **pipx**: `1.0.0+` _(required for the recommended isolated install method)_
 
@@ -99,7 +99,7 @@ Required only when using the `-a / --app` flag to launch the visual dashboard:
 
 ---
 
-## 🚀 Installation
+##  Installation
 
 ### Option 1: Install via pipx (Recommended)
 
@@ -142,7 +142,7 @@ curl -sSL https://raw.githubusercontent.com/SkylerOnRadio/log-checker/main/get-c
 irm https://raw.githubusercontent.com/SkylerOnRadio/log-checker/main/install.ps1 | iex
 ```
 
-> 🔒 **Security note:** Always inspect install scripts before piping to a shell. Review the script at the URL above before executing.
+>  **Security note:** Always inspect install scripts before piping to a shell. Review the script at the URL above before executing.
 
 ---
 
@@ -167,12 +167,12 @@ check-log --version
 check-log --help
 ```
 
-<!-- 🖼️ IMAGE: Screenshot of a terminal showing `check-log --version` and `check-log --help` output successfully -->
+<!--  IMAGE: Screenshot of a terminal showing `check-log --version` and `check-log --help` output successfully -->
 <!-- Example: ![Install Verification](docs/images/install-verify.png) -->
 
 ---
 
-## 💻 Usage & CLI Reference
+##  Usage & CLI Reference
 
 ### Basic Syntax
 
@@ -241,12 +241,12 @@ check-log access.log --ioc-feed feeds/blocklist.txt --workers 6 --cpu-limit 50
 check-log auth.log -f all --ioc-feed known_bad_ips.txt -t 180
 ```
 
-<!-- 🖼️ IMAGE: Screenshot of an advanced multi-flag scan running in the terminal, showing the live MB/s progress bar -->
+<!--  IMAGE: Screenshot of an advanced multi-flag scan running in the terminal, showing the live MB/s progress bar -->
 <!-- Example: ![Advanced Scan Terminal](docs/images/advanced-scan.png) -->
 
 ---
 
-## ⚙️ How It Works
+##  How It Works
 
 ### Log Format Auto-Detection
 
@@ -305,7 +305,7 @@ The final **System Compromise Probability (0–99%)** is computed in two steps:
 
 ---
 
-## 📂 Output & Reports
+##  Output & Reports
 
 All forensic reports are saved to `~/Documents/Forensic_Reports/`, organized by date. Each scan run gets a unique sequential prefix `N` and a `HH-MM-SS` timestamp suffix — no scan ever overwrites another.
 
@@ -332,18 +332,18 @@ All forensic reports are saved to `~/Documents/Forensic_Reports/`, organized by 
 | `dashboard_*.html` | HTML   | Fully self-contained — opens offline with no internet needed. Contains: risk meter, 11 metric pills, system metadata, entropy baseline params, all 7 risk zone bars, 5 expandable evidence zones, forensic narrative paragraph |
 | `report_*.json`    | JSON   | Complete machine-readable output: `gaps`, `threats`, `risk_breakdown` (all 7 zones), `entropy_baseline`, `performance` stats (MB/s, lines/s, workers), `stats`, and system metadata                                            |
 
-<!-- 🖼️ IMAGE: Screenshot of the self-contained HTML dashboard opened in a browser, showing the risk meter and metric pills -->
+<!--  IMAGE: Screenshot of the self-contained HTML dashboard opened in a browser, showing the risk meter and metric pills -->
 <!-- Example: ![HTML Dashboard Preview](docs/images/html-dashboard.png) -->
 
-<!-- 🖼️ IMAGE: Screenshot of `behavioral_*.csv` open in a spreadsheet application -->
+<!--  IMAGE: Screenshot of `behavioral_*.csv` open in a spreadsheet application -->
 <!-- Example: ![CSV Behavioral Report](docs/images/csv-report.png) -->
 
-<!-- 🖼️ IMAGE: Full terminal report output after a scan — showing the rich panels, risk bar, and threat-actor table -->
+<!--  IMAGE: Full terminal report output after a scan — showing the rich panels, risk bar, and threat-actor table -->
 <!-- Example: ![Terminal Report](docs/images/terminal-report.png) -->
 
 ---
 
-## 🌐 Web Dashboard
+##  Web Dashboard
 
 `check-log` can launch an optional local interactive dashboard built with **React** (frontend) and **Flask** (backend).
 
@@ -368,15 +368,15 @@ The tool will:
 2. Run `npm run dev` inside `frontend/` as a second background subprocess.
 3. Keep both processes alive. Press `Ctrl+C` to gracefully send `SIGTERM` to both process groups (Unix) or call `.terminate()` (Windows).
 
-<!-- 🖼️ IMAGE: Full-width screenshot of the React web dashboard — the main view with charts, zone visualization, and threat-actor table -->
+<!--  IMAGE: Full-width screenshot of the React web dashboard — the main view with charts, zone visualization, and threat-actor table -->
 <!-- Example: ![Web Dashboard](docs/images/web-dashboard.png) -->
 
-<!-- 🖼️ IMAGE: A secondary dashboard view, e.g. the kill-chain detail panel or the distributed attack map -->
+<!--  IMAGE: A secondary dashboard view, e.g. the kill-chain detail panel or the distributed attack map -->
 <!-- Example: ![Dashboard Detail View](docs/images/web-dashboard-detail.png) -->
 
 ---
 
-## 🔧 Configuration & Tuning
+##  Configuration & Tuning
 
 All engine parameters live in `config.py` and can be modified before installation or directly in the installed package.
 
@@ -410,7 +410,7 @@ Built-in signature tags: `FAILED_LOGIN`, `PRIV_ESCALATION`, `SCANNING`, `LOG_TAM
 
 ---
 
-## 🛠️ Local Development
+##  Local Development
 
 ### Setup
 
@@ -462,16 +462,7 @@ best-team/
 
 ---
 
-## 👥 Authors
-
-| Name              | Email                       | Role                     |
-| ----------------- | --------------------------- | ------------------------ |
-| **SkylerOnRadio** | abhigyadulal@gmail.com      | Creator & Lead Developer |
-| **Gaurav Deep**   | gauravdeepgd12007@gmail.com | Co-Developer             |
-
----
-
-## 🤝 Contributing
+##  Contributing
 
 Contributions, issues, and feature requests are welcome. Check the [issues page](https://github.com/SkylerOnRadio/best-team/issues).
 
@@ -483,7 +474,7 @@ Contributions, issues, and feature requests are welcome. Check the [issues page]
 
 ---
 
-## 📄 License
+##  License
 
 This project is licensed under the GNU GPLv3 — see the [LICENSE](LICENSE) file for details.
 
